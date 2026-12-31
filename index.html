@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karpathy Guidelines 展示站 — multica-ai/andrej-karpathy-skills</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#10141f;color:#e8eaf6}
+header{padding:20px;background:linear-gradient(135deg,#1c2438,#12302a)}h1{margin:0 0 6px;font-size:26px}
+.warn{background:#fff3cd;color:#664d03;padding:10px 14px;border-radius:8px;font-weight:700;margin:12px 0}
+main{max-width:1100px;margin:auto;padding:16px}.card{background:#1a2033;border:1px solid #333a5e;border-radius:12px;padding:16px;margin:14px 0}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#0f1220;color:#fff;margin:6px 0}
+button{background:#2ea88a;color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer;margin:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.item{background:#12172e;border:1px solid #333a5e;border-radius:10px;padding:12px;cursor:pointer}.item:hover{border-color:#2ea88a}
+.tag{display:inline-block;background:#1e3a32;padding:2px 8px;border-radius:20px;font-size:12px}
+pre{background:#0a0d1a;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #333;padding:6px;text-align:left}
+label.chk{display:block;padding:4px 0}
+</style></head><body>
+<header><h1>Karpathy-Inspired Claude Code Guidelines 展示站</h1>
+<p>原版：multica-ai/andrej-karpathy-skills（任務標示 243,859 星）· 單一 CLAUDE.md，源自 Andrej Karpathy 對 LLM coding pitfalls 的觀察（作者 Jiayuan Zhang / forrestchang，Karpathy 本人非作者）· MIT</p>
+<div class="warn">⚠️ 依原版文件重現的學習展示，非原版軟體，未執行原版。本站不執行、不安裝原版；模擬輸出為本機示範。</div>
+</header>
+<main>
+<section class="card"><h2>它解決什麼問題（原版 The Problems）</h2>
+<ul>
+<li>模型默默做錯誤假設就跑下去，不查證、不澄清、不呈現取捨、不該推回時不推回。</li>
+<li>過度複雜化程式與 API、膨脹抽象、不清 dead code；100 行能做的寫成 1000 行。</li>
+<li>順手改/刪自己不夠理解的註解與程式碼，即使與任務無關（orthogonal）。</li>
+</ul>
+<p><b>Key Insight：</b>「不要告訴它怎麼做，給它成功標準，看它自己 loop 到達成。」</p>
+</section>
+
+<section class="card"><h2>1. 四原則：搜尋 / 篩選 / 點看說明</h2>
+<input id="q" placeholder="搜尋原則：例如 simplicity、手術、假設、verify…">
+<select id="cat"><option value="">全部</option><option value="principle">原則</option><option value="check">檢查測試</option><option value="install">安裝形式</option></select>
+<div id="count"></div><div class="grid" id="grid"></div>
+<div id="detail" class="card" style="background:#12172e">點卡片看詳細條文（繁中整理，非逐字複製全文）。</div>
+</section>
+
+<section class="card"><h2>2. 套用組裝器：選原則 + 平台 + 專案規則 → 即時產生可複製內容</h2>
+<label class="chk"><input type="checkbox" class="pr" value="1. Think Before Coding：先講假設、不確定就問、呈現多種解讀、該推回就推回、困惑就停下問清楚。" checked style="width:auto"> 1. Think Before Coding 先想再寫</label>
+<label class="chk"><input type="checkbox" class="pr" value="2. Simplicity First：用最少程式解決問題，不做沒要求的功能/抽象/彈性/不可能情境的錯誤處理；200 行能變 50 行就重寫。" checked style="width:auto"> 2. Simplicity First 簡單優先</label>
+<label class="chk"><input type="checkbox" class="pr" value="3. Surgical Changes：只動必須動的；不順手改善旁邊程式/註解/格式；配合既有風格；只清自己造成的 orphan。" checked style="width:auto"> 3. Surgical Changes 手術式修改</label>
+<label class="chk"><input type="checkbox" class="pr" value="4. Goal-Driven Execution：把任務轉成可驗證目標（先寫失敗測試再讓它通過），多步驟先列計畫與每步 verify。" checked style="width:auto"> 4. Goal-Driven Execution 目標驅動</label>
+<label>安裝/套用方式</label>
+<select id="method">
+<option value="plugin">A. Claude Code Plugin（README 推薦）</option>
+<option value="new">B. CLAUDE.md 新專案（curl 下載）</option>
+<option value="append">C. CLAUDE.md 既有專案（append 附加）</option>
+<option value="cursor">D. Cursor rule（.cursor/rules/karpathy-guidelines.mdc）</option>
+<option value="paste">E. 直接貼進我的 CLAUDE.md（下方產生合併稿）</option>
+</select>
+<label>專案專屬規則（Customization，一行一條，會合併進 E / 附註）</label>
+<textarea id="proj" rows="3">Use TypeScript strict mode
+All API endpoints must have tests</textarea>
+<pre id="cmd"></pre>
+<button onclick="copyCmd()">複製</button><span id="copied"></span>
+<p style="font-size:13px;opacity:.85">原版指令仍用舊路徑 forrestchang/andrej-karpathy-skills，GitHub 會 redirect 到 multica-ai。</p>
+</section>
+
+<section class="card"><h2>3. 範例情境模擬：有原則 vs 沒原則（mock）</h2>
+<select id="scenario">
+<option value="val">任務：「Add validation」加驗證</option>
+<option value="bug">任務：「Fix the bug」修 bug</option>
+<option value="ref">任務：「Refactor X」重構</option>
+<option value="amb">任務：需求模糊「做個匯出功能」</option>
+</select>
+<button onclick="runSim()">▶ 跑模擬</button>
+<pre id="simOut">按「跑模擬」看對照輸出（本機模擬）。</pre>
+<h3>怎麼知道有效（How to Know It's Working）</h3>
+<ul><li>diff 裡不必要的變更變少</li><li>因過度複雜而重寫變少</li><li>澄清問題出現在實作前，不是出錯後</li><li>PR 乾淨最小、無 drive-by 重構</li></ul>
+<p><b>Tradeoff：</b>偏向謹慎勝過速度；瑣碎任務（改錯字、明顯一行）用判斷力，不必全套儀式。</p>
+</section>
+
+<section class="card"><h2>覆蓋清單（編號，逐項標明）</h2><div id="cov"></div></section>
+</main>
+<script>
+const ITEMS=[
+["1. Think Before Coding 先想再寫","principle","對治：錯誤假設、隱藏困惑、缺取捨","不要假設、不要藏困惑、呈現取捨。明確講假設；有多種解讀就呈現不要默默選；有更簡單做法就推回；困惑就停下、指出不清處並問。"],
+["2. Simplicity First 簡單優先","principle","對治：過度複雜、膨脹抽象","最少程式解決問題，零投機。不做沒要求的功能、單次使用不抽象、沒要求的彈性不做、不可能情境不寫錯誤處理；200 行能 50 行就重寫。"],
+["3. Surgical Changes 手術式修改","principle","對治：無關編輯、動不該動的程式","只動必須動的、只清自己的 mess。不改善旁邊程式/註解/格式、不重構沒壞的、配合既有風格、看到無關 dead code 只提不刪；自己造成的 orphan import/變數要清。"],
+["4. Goal-Driven Execution 目標驅動","principle","對治：用 tests-first 與可驗證標準取得槓桿","定義成功標準、loop 到驗證通過。加驗證→先寫無效輸入測試再通過；修 bug→先寫重現測試再通過；重構→確保前後測試都過。多步驟：1.[Step]→verify:[check]。"],
+["資深工程師測試","check","Simplicity 的檢查","資深工程師會說這太複雜嗎？會，就簡化。"],
+["每一行可追溯測試","check","Surgical 的檢查","每一行變更都應直接追溯到使用者要求。"],
+["強 vs 弱成功標準","check","Goal-Driven 的檢查","強標準讓 LLM 能獨立 loop；弱標準（make it work）需不斷澄清。"],
+["CLAUDE.md（約 65 行）","install","核心檔案","單一檔案放進專案根目錄即生效；設計為與專案規則合併。"],
+["skills/karpathy-guidelines/SKILL.md","install","Plugin 形式","同一內容加 skill frontmatter，可作 Claude Code plugin 跨專案安裝。"],
+[".cursor/rules/karpathy-guidelines.mdc","install","Cursor 形式","Cursor 專案規則，開專案即套用；細節見原版 CURSOR.md。"],
+["EXAMPLES.md","install","前後對照範例","原版附 before/after 程式範例（本站以模擬情境呈現子集）。"],
+["README.zh.md","install","中文 README","原版附簡體中文版 README。"]
+];
+function render(){
+ const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;
+ const list=ITEMS.filter(x=>(!c||x[1]===c)&&(!q||(x[0]+x[2]+x[3]).toLowerCase().includes(q)));
+ document.getElementById('count').textContent='顯示 '+list.length+' / '+ITEMS.length+' 項';
+ document.getElementById('grid').innerHTML=list.map(x=>'<div class="item" onclick="show('+ITEMS.indexOf(x)+')"><span class="tag">'+x[1]+'</span><h3>'+x[0]+'</h3><p>'+x[2]+'</p></div>').join('')||'<p>無符合項目</p>';
+}
+function show(i){const x=ITEMS[i];document.getElementById('detail').innerHTML='<h3>'+x[0]+'</h3><p><b>'+x[2]+'</b></p><p>'+x[3]+'</p>';}
+function buildCmd(){
+ const m=document.getElementById('method').value;
+ const prs=[...document.querySelectorAll('.pr:checked')].map(e=>e.value);
+ const proj=document.getElementById('proj').value.trim();
+ let out='';
+ if(m==='plugin')out='/plugin marketplace add forrestchang/andrej-karpathy-skills\n/plugin install andrej-karpathy-skills@karpathy-skills';
+ else if(m==='new')out='curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md';
+ else if(m==='append')out='echo "" >> CLAUDE.md\ncurl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md';
+ else if(m==='cursor')out='# 將原版 .cursor/rules/karpathy-guidelines.mdc 放進你的專案\nmkdir -p .cursor/rules\n# 規則內容 = 下方所選原則（繁中整理版示範）\n'+prs.join('\n');
+ else out='# CLAUDE.md（合併稿：所選原則 + 專案規則）\n## Karpathy Guidelines（整理版）\n'+(prs.length?prs.join('\n'):'（未選原則）')+'\n\n## Project-Specific Guidelines\n'+(proj?proj.split('\n').map(l=>'- '+l).join('\n'):'- （無）');
+ if(m!=='paste'&&m!=='cursor'&&proj)out+='\n\n# 之後在 CLAUDE.md 追加專案規則：\n## Project-Specific Guidelines\n'+proj.split('\n').map(l=>'- '+l).join('\n');
+ document.getElementById('cmd').textContent=out;
+}
+function copyCmd(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cmd').textContent);document.getElementById('copied').textContent=' 已複製 ✓';}
+const SIM={
+val:"[mock]「Add validation」\n✗ 沒原則：直接寫 180 行驗證框架 + 沒要求的設定選項\n✓ 有原則（Goal-Driven）：轉成「寫無效輸入測試 → 讓它通過」\n  1. 寫 5 個 invalid input 測試 → verify: 全部先失敗\n  2. 最小驗證實作 → verify: 5/5 通過、既有測試不破",
+bug:"[mock]「Fix the bug」\n✗ 沒原則：猜原因直接改，順手重構旁邊函式\n✓ 有原則：先寫重現測試（Surgical：只動相關行）\n  1. 重現測試失敗 ✓ 證明 bug 存在\n  2. 最小修復 → verify: 重現測試通過、diff 僅 4 行",
+ref:"[mock]「Refactor X」\n✓ 有原則：確保測試在重構前後都通過\n  1. 跑既有測試全綠 → verify: baseline\n  2. 小步重構 → verify: 每步全綠；不改善無關格式",
+amb:"[mock]「做個匯出功能」（模糊）\n✗ 沒原則：默默選 CSV+Excel+PDF 全做，800 行\n✓ 有原則（Think Before Coding）：先問——匯出什麼格式？給誰？量多大？\n  呈現取捨：CSV 最簡 / Excel 需函式庫；確認後才寫"
+};
+function runSim(){document.getElementById('simOut').textContent=SIM[document.getElementById('scenario').value];}
+const COV=[
+["The Problems 三段引文要點","已做（繁中整理）"],
+["四原則對照表（Principle→Addresses）","已做"],
+["原則 1 Think Before Coding 細項","已做"],
+["原則 2 Simplicity First 細項 + 資深工程師測試","已做"],
+["原則 3 Surgical Changes 細項 + 可追溯測試","已做"],
+["原則 4 Goal-Driven 轉換表 + 計畫格式","已做（+模擬）"],
+["Install A Plugin 指令","已做（組裝器）"],
+["Install B CLAUDE.md 新專案/append","已做（組裝器）"],
+["Using with Cursor","已做（組裝器 D）"],
+["Key Insight 引文要點","已做"],
+["How to Know It's Working 四指標","已做"],
+["Customization 專案規則合併","已做（即時合併稿）"],
+["Tradeoff Note（謹慎>速度）","已做"],
+["EXAMPLES.md 全部範例","子集（4 情境模擬）"],
+["CLAUDE.md 原文逐字全文","子集（繁中整理，未逐字複製）"],
+["實際在 Claude Code/Cursor 生效驗證","blocked（需該工具環境，本站不執行原版）"]
+];
+document.getElementById('cov').innerHTML='<table><tr><th>#</th><th>項目</th><th>狀態</th></tr>'+COV.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><p>共 '+COV.length+' 項</p>';
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('cat').addEventListener('change',render);
+document.getElementById('method').addEventListener('change',buildCmd);
+document.getElementById('proj').addEventListener('input',buildCmd);
+document.querySelectorAll('.pr').forEach(e=>e.addEventListener('change',buildCmd));
+render();buildCmd();
+</script></body></html>
