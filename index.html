@@ -1,143 +1,143 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karpathy Guidelines 展示站 — multica-ai/andrej-karpathy-skills</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#10141f;color:#e8eaf6}
-header{padding:20px;background:linear-gradient(135deg,#1c2438,#12302a)}h1{margin:0 0 6px;font-size:26px}
-.warn{background:#fff3cd;color:#664d03;padding:10px 14px;border-radius:8px;font-weight:700;margin:12px 0}
-main{max-width:1100px;margin:auto;padding:16px}.card{background:#1a2033;border:1px solid #333a5e;border-radius:12px;padding:16px;margin:14px 0}
-input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background:#0f1220;color:#fff;margin:6px 0}
-button{background:#2ea88a;color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer;margin:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.item{background:#12172e;border:1px solid #333a5e;border-radius:10px;padding:12px;cursor:pointer}.item:hover{border-color:#2ea88a}
-.tag{display:inline-block;background:#1e3a32;padding:2px 8px;border-radius:20px;font-size:12px}
-pre{background:#0a0d1a;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #333;padding:6px;text-align:left}
-label.chk{display:block;padding:4px 0}
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karpathy Guidelines — LLM Coding 四原則 學習展示（非原版）</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:#0f1420;color:#e8ecf4;line-height:1.65}
+a{color:#7cc4ff}header{padding:28px 20px 10px;max-width:1180px;margin:auto}
+.warn{background:#3a2b12;border:1px solid #b98a2f;border-radius:10px;padding:10px 14px;font-size:14px}
+h1{font-size:30px;margin:14px 0 4px}.sub{color:#a9b4c8}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{background:#1a2233;border:1px solid #2b3852;border-radius:10px;padding:8px 14px}.stat b{font-size:20px;color:#ffd479}
+main{max-width:1180px;margin:auto;padding:0 20px 60px}section{background:#161e2e;border:1px solid #27334d;border-radius:14px;padding:18px;margin:18px 0}
+h2{margin:0 0 12px;font-size:21px}input[type=text],textarea,select{background:#0d1320;color:#e8ecf4;border:1px solid #34445f;border-radius:8px;padding:9px 12px;font-size:15px}
+input[type=text]{width:100%}button{background:#24334d;color:#e8ecf4;border:1px solid #3a4f73;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+button:hover{background:#2f4264}button.on{background:#b98a2f;color:#14100a;border-color:#b98a2f;font-weight:700}
+button.primary{background:#2e7d4f;border-color:#2e7d4f;color:#fff;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#1c2740;border:1px solid #2e3e5f;border-radius:12px;padding:14px;cursor:pointer}.card:hover{border-color:#b98a2f}
+.card h3{margin:0 0 4px;font-size:16px}.card .zh{color:#ffd479;font-size:13px}.card p{margin:6px 0;font-size:13.5px;color:#c3cbdb}
+.tag{display:inline-block;background:#2b3a58;border-radius:20px;padding:1px 9px;font-size:12px;margin-right:5px}
+.fav{float:right;background:none;border:none;font-size:17px;padding:0;color:#8fa0ba}.fav.on{color:#ffd479;background:none}
+#detail{background:#101828;border:1px solid #b98a2f;border-radius:12px;padding:16px;margin-top:14px;display:none}
+pre{background:#0a0f18;border:1px solid #27334d;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-all;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid #27334d;padding:7px 8px;text-align:left;vertical-align:top}
+.st-done{color:#6fe3a1}.st-mock{color:#ffd479}.st-sub{color:#7cc4ff}.st-block{color:#ff9c9c}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.muted{color:#93a2ba;font-size:13.5px}
+.step{border-left:3px solid #34445f;padding:6px 12px;margin:8px 0;color:#8fa0ba}.step.act{border-color:#ffd479;color:#e8ecf4}.step.done{border-color:#2e7d4f;color:#c3cbdb}
+.guide{border-top:1px solid #27334d;padding:14px 0}.guide h3{margin:0 0 6px}.guide .zh{color:#ffd479;font-size:13px}
+.quizopt{display:block;width:100%;text-align:left;margin:6px 0}.quizopt.right{background:#2e7d4f;color:#fff}.quizopt.wrong{background:#7d2e2e;color:#fff}
+footer{max-width:1180px;margin:auto;padding:0 20px 40px;color:#93a2ba;font-size:13px}
 </style></head><body>
-<header><h1>Karpathy-Inspired Claude Code Guidelines 展示站</h1>
-<p>原版：multica-ai/andrej-karpathy-skills（任務標示 243,859 星）· 單一 CLAUDE.md，源自 Andrej Karpathy 對 LLM coding pitfalls 的觀察（作者 Jiayuan Zhang / forrestchang，Karpathy 本人非作者）· MIT</p>
-<div class="warn">⚠️ 依原版文件重現的學習展示，非原版軟體，未執行原版。本站不執行、不安裝原版；模擬輸出為本機示範。</div>
-</header>
+<header><div class="warn">⚠️ 誠實標示：本站依原版公開文件／README 重現的學習展示，<b>非原版軟體、非官方站</b>，未安裝、未執行原版程式；模擬輸出皆為本機示範。原專案：<a href="https://github.com/multica-ai/andrej-karpathy-skills">github.com/multica-ai/andrej-karpathy-skills</a>（243,859 星，MIT，星數為 2026-12-30 存檔查證值）。</div>
+<h1>🧭 Karpathy Guidelines — LLM Coding 四原則</h1><p class="sub">單一 CLAUDE.md，源自 Andrej Karpathy 對 LLM coding pitfalls 的觀察（作者 Jiayuan Zhang / forrestchang，Karpathy 本人非作者）。Key Insight：不要告訴它怎麼做，給它成功標準，看它自己 loop 到達成。</p>
+<div class="stats"><div class="stat">條目 <b>22</b></div><div class="stat">分類 <b>7</b></div>
+<div class="stat">覆蓋盤點 <b>7</b> 項</div><div class="stat">安裝方式 <b>4</b> 種</div></div></header>
 <main>
-<section class="card"><h2>它解決什麼問題（原版 The Problems）</h2>
-<ul>
-<li>模型默默做錯誤假設就跑下去，不查證、不澄清、不呈現取捨、不該推回時不推回。</li>
-<li>過度複雜化程式與 API、膨脹抽象、不清 dead code；100 行能做的寫成 1000 行。</li>
-<li>順手改/刪自己不夠理解的註解與程式碼，即使與任務無關（orthogonal）。</li>
-</ul>
-<p><b>Key Insight：</b>「不要告訴它怎麼做，給它成功標準，看它自己 loop 到達成。」</p>
-</section>
-
-<section class="card"><h2>1. 四原則：搜尋 / 篩選 / 點看說明</h2>
-<input id="q" placeholder="搜尋原則：例如 simplicity、手術、假設、verify…">
-<select id="cat"><option value="">全部</option><option value="principle">原則</option><option value="check">檢查測試</option><option value="install">安裝形式</option></select>
-<div id="count"></div><div class="grid" id="grid"></div>
-<div id="detail" class="card" style="background:#12172e">點卡片看詳細條文（繁中整理，非逐字複製全文）。</div>
-</section>
-
-<section class="card"><h2>2. 套用組裝器：選原則 + 平台 + 專案規則 → 即時產生可複製內容</h2>
-<label class="chk"><input type="checkbox" class="pr" value="1. Think Before Coding：先講假設、不確定就問、呈現多種解讀、該推回就推回、困惑就停下問清楚。" checked style="width:auto"> 1. Think Before Coding 先想再寫</label>
-<label class="chk"><input type="checkbox" class="pr" value="2. Simplicity First：用最少程式解決問題，不做沒要求的功能/抽象/彈性/不可能情境的錯誤處理；200 行能變 50 行就重寫。" checked style="width:auto"> 2. Simplicity First 簡單優先</label>
-<label class="chk"><input type="checkbox" class="pr" value="3. Surgical Changes：只動必須動的；不順手改善旁邊程式/註解/格式；配合既有風格；只清自己造成的 orphan。" checked style="width:auto"> 3. Surgical Changes 手術式修改</label>
-<label class="chk"><input type="checkbox" class="pr" value="4. Goal-Driven Execution：把任務轉成可驗證目標（先寫失敗測試再讓它通過），多步驟先列計畫與每步 verify。" checked style="width:auto"> 4. Goal-Driven Execution 目標驅動</label>
-<label>安裝/套用方式</label>
-<select id="method">
-<option value="plugin">A. Claude Code Plugin（README 推薦）</option>
-<option value="new">B. CLAUDE.md 新專案（curl 下載）</option>
-<option value="append">C. CLAUDE.md 既有專案（append 附加）</option>
-<option value="cursor">D. Cursor rule（.cursor/rules/karpathy-guidelines.mdc）</option>
-<option value="paste">E. 直接貼進我的 CLAUDE.md（下方產生合併稿）</option>
-</select>
-<label>專案專屬規則（Customization，一行一條，會合併進 E / 附註）</label>
-<textarea id="proj" rows="3">Use TypeScript strict mode
-All API endpoints must have tests</textarea>
-<pre id="cmd"></pre>
-<button onclick="copyCmd()">複製</button><span id="copied"></span>
-<p style="font-size:13px;opacity:.85">原版指令仍用舊路徑 forrestchang/andrej-karpathy-skills，GitHub 會 redirect 到 multica-ai。</p>
-</section>
-
-<section class="card"><h2>3. 範例情境模擬：有原則 vs 沒原則（mock）</h2>
-<select id="scenario">
-<option value="val">任務：「Add validation」加驗證</option>
-<option value="bug">任務：「Fix the bug」修 bug</option>
-<option value="ref">任務：「Refactor X」重構</option>
-<option value="amb">任務：需求模糊「做個匯出功能」</option>
-</select>
-<button onclick="runSim()">▶ 跑模擬</button>
-<pre id="simOut">按「跑模擬」看對照輸出（本機模擬）。</pre>
-<h3>怎麼知道有效（How to Know It's Working）</h3>
-<ul><li>diff 裡不必要的變更變少</li><li>因過度複雜而重寫變少</li><li>澄清問題出現在實作前，不是出錯後</li><li>PR 乾淨最小、無 drive-by 重構</li></ul>
-<p><b>Tradeoff：</b>偏向謹慎勝過速度；瑣碎任務（改錯字、明顯一行）用判斷力，不必全套儀式。</p>
-</section>
-
-<section class="card"><h2>覆蓋清單（編號，逐項標明）</h2><div id="cov"></div></section>
-</main>
-<script>
-const ITEMS=[
-["1. Think Before Coding 先想再寫","principle","對治：錯誤假設、隱藏困惑、缺取捨","不要假設、不要藏困惑、呈現取捨。明確講假設；有多種解讀就呈現不要默默選；有更簡單做法就推回；困惑就停下、指出不清處並問。"],
-["2. Simplicity First 簡單優先","principle","對治：過度複雜、膨脹抽象","最少程式解決問題，零投機。不做沒要求的功能、單次使用不抽象、沒要求的彈性不做、不可能情境不寫錯誤處理；200 行能 50 行就重寫。"],
-["3. Surgical Changes 手術式修改","principle","對治：無關編輯、動不該動的程式","只動必須動的、只清自己的 mess。不改善旁邊程式/註解/格式、不重構沒壞的、配合既有風格、看到無關 dead code 只提不刪；自己造成的 orphan import/變數要清。"],
-["4. Goal-Driven Execution 目標驅動","principle","對治：用 tests-first 與可驗證標準取得槓桿","定義成功標準、loop 到驗證通過。加驗證→先寫無效輸入測試再通過；修 bug→先寫重現測試再通過；重構→確保前後測試都過。多步驟：1.[Step]→verify:[check]。"],
-["資深工程師測試","check","Simplicity 的檢查","資深工程師會說這太複雜嗎？會，就簡化。"],
-["每一行可追溯測試","check","Surgical 的檢查","每一行變更都應直接追溯到使用者要求。"],
-["強 vs 弱成功標準","check","Goal-Driven 的檢查","強標準讓 LLM 能獨立 loop；弱標準（make it work）需不斷澄清。"],
-["CLAUDE.md（約 65 行）","install","核心檔案","單一檔案放進專案根目錄即生效；設計為與專案規則合併。"],
-["skills/karpathy-guidelines/SKILL.md","install","Plugin 形式","同一內容加 skill frontmatter，可作 Claude Code plugin 跨專案安裝。"],
-[".cursor/rules/karpathy-guidelines.mdc","install","Cursor 形式","Cursor 專案規則，開專案即套用；細節見原版 CURSOR.md。"],
-["EXAMPLES.md","install","前後對照範例","原版附 before/after 程式範例（本站以模擬情境呈現子集）。"],
-["README.zh.md","install","中文 README","原版附簡體中文版 README。"]
-];
-function render(){
- const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;
- const list=ITEMS.filter(x=>(!c||x[1]===c)&&(!q||(x[0]+x[2]+x[3]).toLowerCase().includes(q)));
- document.getElementById('count').textContent='顯示 '+list.length+' / '+ITEMS.length+' 項';
- document.getElementById('grid').innerHTML=list.map(x=>'<div class="item" onclick="show('+ITEMS.indexOf(x)+')"><span class="tag">'+x[1]+'</span><h3>'+x[0]+'</h3><p>'+x[2]+'</p></div>').join('')||'<p>無符合項目</p>';
-}
-function show(i){const x=ITEMS[i];document.getElementById('detail').innerHTML='<h3>'+x[0]+'</h3><p><b>'+x[2]+'</b></p><p>'+x[3]+'</p>';}
-function buildCmd(){
- const m=document.getElementById('method').value;
- const prs=[...document.querySelectorAll('.pr:checked')].map(e=>e.value);
- const proj=document.getElementById('proj').value.trim();
- let out='';
- if(m==='plugin')out='/plugin marketplace add forrestchang/andrej-karpathy-skills\n/plugin install andrej-karpathy-skills@karpathy-skills';
- else if(m==='new')out='curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md';
- else if(m==='append')out='echo "" >> CLAUDE.md\ncurl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md';
- else if(m==='cursor')out='# 將原版 .cursor/rules/karpathy-guidelines.mdc 放進你的專案\nmkdir -p .cursor/rules\n# 規則內容 = 下方所選原則（繁中整理版示範）\n'+prs.join('\n');
- else out='# CLAUDE.md（合併稿：所選原則 + 專案規則）\n## Karpathy Guidelines（整理版）\n'+(prs.length?prs.join('\n'):'（未選原則）')+'\n\n## Project-Specific Guidelines\n'+(proj?proj.split('\n').map(l=>'- '+l).join('\n'):'- （無）');
- if(m!=='paste'&&m!=='cursor'&&proj)out+='\n\n# 之後在 CLAUDE.md 追加專案規則：\n## Project-Specific Guidelines\n'+proj.split('\n').map(l=>'- '+l).join('\n');
- document.getElementById('cmd').textContent=out;
-}
-function copyCmd(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cmd').textContent);document.getElementById('copied').textContent=' 已複製 ✓';}
-const SIM={
-val:"[mock]「Add validation」\n✗ 沒原則：直接寫 180 行驗證框架 + 沒要求的設定選項\n✓ 有原則（Goal-Driven）：轉成「寫無效輸入測試 → 讓它通過」\n  1. 寫 5 個 invalid input 測試 → verify: 全部先失敗\n  2. 最小驗證實作 → verify: 5/5 通過、既有測試不破",
-bug:"[mock]「Fix the bug」\n✗ 沒原則：猜原因直接改，順手重構旁邊函式\n✓ 有原則：先寫重現測試（Surgical：只動相關行）\n  1. 重現測試失敗 ✓ 證明 bug 存在\n  2. 最小修復 → verify: 重現測試通過、diff 僅 4 行",
-ref:"[mock]「Refactor X」\n✓ 有原則：確保測試在重構前後都通過\n  1. 跑既有測試全綠 → verify: baseline\n  2. 小步重構 → verify: 每步全綠；不改善無關格式",
-amb:"[mock]「做個匯出功能」（模糊）\n✗ 沒原則：默默選 CSV+Excel+PDF 全做，800 行\n✓ 有原則（Think Before Coding）：先問——匯出什麼格式？給誰？量多大？\n  呈現取捨：CSV 最簡 / Excel 需函式庫；確認後才寫"
-};
-function runSim(){document.getElementById('simOut').textContent=SIM[document.getElementById('scenario').value];}
-const COV=[
-["The Problems 三段引文要點","已做（繁中整理）"],
-["四原則對照表（Principle→Addresses）","已做"],
-["原則 1 Think Before Coding 細項","已做"],
-["原則 2 Simplicity First 細項 + 資深工程師測試","已做"],
-["原則 3 Surgical Changes 細項 + 可追溯測試","已做"],
-["原則 4 Goal-Driven 轉換表 + 計畫格式","已做（+模擬）"],
-["Install A Plugin 指令","已做（組裝器）"],
-["Install B CLAUDE.md 新專案/append","已做（組裝器）"],
-["Using with Cursor","已做（組裝器 D）"],
-["Key Insight 引文要點","已做"],
-["How to Know It's Working 四指標","已做"],
-["Customization 專案規則合併","已做（即時合併稿）"],
-["Tradeoff Note（謹慎>速度）","已做"],
-["EXAMPLES.md 全部範例","子集（4 情境模擬）"],
-["CLAUDE.md 原文逐字全文","子集（繁中整理，未逐字複製）"],
-["實際在 Claude Code/Cursor 生效驗證","blocked（需該工具環境，本站不執行原版）"]
-];
-document.getElementById('cov').innerHTML='<table><tr><th>#</th><th>項目</th><th>狀態</th></tr>'+COV.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><p>共 '+COV.length+' 項</p>';
-document.getElementById('q').addEventListener('input',render);
-document.getElementById('cat').addEventListener('change',render);
-document.getElementById('method').addEventListener('change',buildCmd);
-document.getElementById('proj').addEventListener('input',buildCmd);
-document.querySelectorAll('.pr').forEach(e=>e.addEventListener('change',buildCmd));
-render();buildCmd();
+<section><h2>① 技能／項目清單（真搜尋・篩選・點看詳情）</h2>
+<input type="text" id="q" placeholder="即時搜尋：打英文名、中文、用途關鍵字，結果馬上變…" oninput="render()">
+<div class="chips" id="chips"><button class="on" onclick="setCat('全部',this)">全部</button><button class="" onclick="setCat('原則',this)">原則</button><button class="" onclick="setCat('取捨',this)">取捨</button><button class="" onclick="setCat('問題',this)">問題</button><button class="" onclick="setCat('安裝形式',this)">安裝形式</button><button class="" onclick="setCat('客製',this)">客製</button><button class="" onclick="setCat('檢查測試',this)">檢查測試</button><button class="" onclick="setCat('範例',this)">範例</button></div>
+<div class="row"><span class="muted">顯示 <b id="count"></b> / 22 項</span>
+<button onclick="sortMode='name';render()">依名稱排序</button><button onclick="sortMode='cat';render()">依分類排序</button>
+<button onclick="sortMode='len';render()">依說明長度</button>
+<button onclick="favOnly=!favOnly;this.classList.toggle('on',favOnly);render()">只看收藏 ★</button>
+<button onclick="randomPick()">🎲 隨機挑一個</button><button onclick="exportList()">匯出清單 .md</button>
+<button onclick="document.getElementById('q').value='';cat='全部';favOnly=false;render()">清除篩選</button></div>
+<div class="grid" id="grid"></div><div id="detail"></div></section>
+<section><h2>② 安裝指令組裝器（勾選條目 → 即時組裝，可複製）</h2>
+<p class="muted">先在上方點卡片「加入安裝組裝」，或一鍵全選目前篩選結果；選安裝方式後指令即時重組。本頁只組裝文字，不會真的安裝。</p>
+<div class="row" id="targets"><button class="on" onclick="setTarget(0,this)">Claude Code Plugin（推薦）</button><button class="" onclick="setTarget(1,this)">CLAUDE.md 新專案</button><button class="" onclick="setTarget(2,this)">CLAUDE.md 既有專案附加</button><button class="" onclick="setTarget(3,this)">Cursor rule</button></div>
+<p class="muted">已選：<span id="selList"></span></p><pre id="cmd"></pre>
+<div class="row"><button class="primary" onclick="copyCmd()">📋 複製指令</button>
+<button onclick="selectAll()">全選目前篩選</button><button onclick="clearSel()">清空選擇</button>
+<span class="muted" id="est"></span><span class="st-done" id="flash"></span></div>
+<p class="muted">原版指令仍用舊路徑 forrestchang/andrej-karpathy-skills，GitHub 會 redirect 到 multica-ai。偏向謹慎勝過速度；瑣碎任務（改錯字、明顯一行）用判斷力，不必全套儀式。</p></section>
+<section><h2>③ 流程精靈（情境模擬，逐步跑）</h2>
+<div class="row"><select id="scenario"><option value="0">「Add validation」加驗證</option><option value="1">需求模糊「做個匯出功能」</option></select>
+<input type="text" id="wizInput" style="flex:1" placeholder="輸入你的需求（會代入流程）">
+<button class="primary" onclick="runWizard()">▶ 跑流程模擬</button></div>
+<div id="wizOut"><p class="muted">選一個情境、打你的需求，按「跑流程模擬」看逐步會發生什麼。</p></div></section>
+<section><h2>④ 學習路線（依分類，什麼時候用哪個）</h2><h3>原則</h3><ul><li><b>think-before-coding</b>（原則1 先想再寫）：每個任務開始</li><li><b>simplicity-first</b>（原則2 簡單優先）：設計解法時</li><li><b>surgical-changes</b>（原則3 手術式修改）：改既有程式時</li><li><b>goal-driven-execution</b>（原則4 目標驅動）：下任務時</li><li><b>key-insight-success-criteria</b>（關鍵洞見：給標準）：下任務的寫法</li></ul><h3>取捨</h3><ul><li><b>tradeoff-caution-speed</b>（取捨：謹慎勝速度）：改錯字等小事</li></ul><h3>問題</h3><ul><li><b>problem-silent-assumptions</b>（問題：默默假設）：檢視 agent 行為</li><li><b>problem-overcomplication</b>（問題：過度複雜）：code review 時</li><li><b>problem-orthogonal-edits</b>（問題：順手亂改）：看 diff 時</li></ul><h3>安裝形式</h3><ul><li><b>install-plugin</b>（安裝：Plugin）：Claude Code 使用者</li><li><b>install-claude-md-new</b>（安裝：新專案 CLAUDE.md）：新專案</li><li><b>install-claude-md-append</b>（安裝：既有專案附加）：已有 CLAUDE.md</li><li><b>install-cursor-rule</b>（安裝：Cursor rule）：Cursor 使用者</li><li><b>single-file-design</b>（設計：單一檔案）：評估導入成本</li></ul><h3>客製</h3><ul><li><b>customize-project-rules</b>（客製：專案規則）：團隊專案</li></ul><h3>檢查測試</h3><ul><li><b>check-clarify-first</b>（檢查：澄清在實作前）：驗收 agent 品質</li><li><b>check-minimal-diff</b>（檢查：diff 變小）：看 PR 時</li><li><b>check-less-rewrite</b>（檢查：少重寫）：長期觀察</li></ul><h3>範例</h3><ul><li><b>example-add-validation</b>（範例：加驗證）：學習原則應用</li><li><b>example-fix-bug</b>（範例：修 bug）：修 bug 前</li><li><b>example-refactor</b>（範例：重構）：重構前</li><li><b>example-ambiguous-request</b>（範例：模糊需求）：需求講不清時</li></ul></section>
+<section><h2>⑤ 小測驗（隨機 5 題，驗收有沒有看懂）</h2>
+<button class="primary" onclick="startQuiz()">開始測驗</button><div id="quiz" style="margin-top:12px"></div></section>
+<section><h2>⑥ 覆蓋清單（逐項誠實分級）</h2><p class="muted" id="covStat"></p>
+<table><thead><tr><th>#</th><th>原版項目</th><th>狀態</th><th>說明</th></tr></thead><tbody id="cov"></tbody></table>
+<p class="muted">已做＝本頁真能操作；mock＝本機模擬輸出；子集＝只做到文件摘要層級；blocked＝需真實 agent／帳號／安裝，未執行。</p></section>
+<section><h2>⑦ 逐項完整指南（22 項全文，不用點開也讀得到）</h2><article class="guide" id="g-think-before-coding"><h3>think-before-coding <span class="zh">原則1 先想再寫</span> <span class="tag">原則</span></h3><p><b>做什麼：</b>不默默做錯誤假設：先澄清、呈現取捨、該推回時推回。</p><p><b>什麼時候用：</b>每個任務開始。判斷方式很簡單：如果你現在的狀況正是「每個任務開始」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>先想清楚再寫</pre><p><b>建議流程：</b>列假設 → 呈現取捨 → 有疑慮先問。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「原則1 先想再寫」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「每個任務開始」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('think-before-coding')">在上方清單打開</button><button onclick="toggleSel('think-before-coding');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-simplicity-first"><h3>simplicity-first <span class="zh">原則2 簡單優先</span> <span class="tag">原則</span></h3><p><b>做什麼：</b>100 行能做的不要寫 1000 行，不膨脹抽象、不加沒要求的功能。</p><p><b>什麼時候用：</b>設計解法時。判斷方式很簡單：如果你現在的狀況正是「設計解法時」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>用最簡單的做法</pre><p><b>建議流程：</b>找最小解 → 砍抽象 → 刪投機功能。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「原則2 簡單優先」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「設計解法時」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('simplicity-first')">在上方清單打開</button><button onclick="toggleSel('simplicity-first');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-surgical-changes"><h3>surgical-changes <span class="zh">原則3 手術式修改</span> <span class="tag">原則</span></h3><p><b>做什麼：</b>只動該動的，不順手改/刪自己不夠理解的註解與程式。</p><p><b>什麼時候用：</b>改既有程式時。判斷方式很簡單：如果你現在的狀況正是「改既有程式時」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>只改必要的行</pre><p><b>建議流程：</b>圈定範圍 → 最小 diff → 不碰無關碼。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「原則3 手術式修改」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「改既有程式時」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('surgical-changes')">在上方清單打開</button><button onclick="toggleSel('surgical-changes');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-goal-driven-execution"><h3>goal-driven-execution <span class="zh">原則4 目標驅動</span> <span class="tag">原則</span></h3><p><b>做什麼：</b>給成功標準而非步驟，讓 agent loop 到驗證通過。</p><p><b>什麼時候用：</b>下任務時。判斷方式很簡單：如果你現在的狀況正是「下任務時」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>做到測試全綠為止</pre><p><b>建議流程：</b>定標準 → 執行 → 驗證 → 未達標再 loop。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「原則4 目標驅動」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「下任務時」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('goal-driven-execution')">在上方清單打開</button><button onclick="toggleSel('goal-driven-execution');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-problem-silent-assumptions"><h3>problem-silent-assumptions <span class="zh">問題：默默假設</span> <span class="tag">問題</span></h3><p><b>做什麼：</b>模型默默做錯誤假設就跑下去，不查證、不澄清。</p><p><b>什麼時候用：</b>檢視 agent 行為。判斷方式很簡單：如果你現在的狀況正是「檢視 agent 行為」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>檢查有沒有默默假設</pre><p><b>建議流程：</b>找假設 → 要求攤開 → 確認後再跑。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「問題：默默假設」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「檢視 agent 行為」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('problem-silent-assumptions')">在上方清單打開</button><button onclick="toggleSel('problem-silent-assumptions');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-problem-overcomplication"><h3>problem-overcomplication <span class="zh">問題：過度複雜</span> <span class="tag">問題</span></h3><p><b>做什麼：</b>過度複雜化程式與 API、膨脹抽象、不清 dead code。</p><p><b>什麼時候用：</b>code review 時。判斷方式很簡單：如果你現在的狀況正是「code review 時」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>檢查過度設計</pre><p><b>建議流程：</b>找多餘抽象 → 簡化 → 刪 dead code。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「問題：過度複雜」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「code review 時」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('problem-overcomplication')">在上方清單打開</button><button onclick="toggleSel('problem-overcomplication');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-problem-orthogonal-edits"><h3>problem-orthogonal-edits <span class="zh">問題：順手亂改</span> <span class="tag">問題</span></h3><p><b>做什麼：</b>順手改/刪與任務無關的註解與程式碼（orthogonal）。</p><p><b>什麼時候用：</b>看 diff 時。判斷方式很簡單：如果你現在的狀況正是「看 diff 時」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>diff 有沒有無關改動</pre><p><b>建議流程：</b>比對任務範圍 → 退回無關改動。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「問題：順手亂改」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「看 diff 時」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('problem-orthogonal-edits')">在上方清單打開</button><button onclick="toggleSel('problem-orthogonal-edits');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-check-clarify-first"><h3>check-clarify-first <span class="zh">檢查：澄清在實作前</span> <span class="tag">檢查測試</span></h3><p><b>做什麼：</b>有效的跡象：澄清問題出現在實作前，不是出錯後。</p><p><b>什麼時候用：</b>驗收 agent 品質。判斷方式很簡單：如果你現在的狀況正是「驗收 agent 品質」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>回顧這次任務</pre><p><b>建議流程：</b>看提問時機 → 看返工次數。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「檢查：澄清在實作前」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「驗收 agent 品質」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('check-clarify-first')">在上方清單打開</button><button onclick="toggleSel('check-clarify-first');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-check-minimal-diff"><h3>check-minimal-diff <span class="zh">檢查：diff 變小</span> <span class="tag">檢查測試</span></h3><p><b>做什麼：</b>有效的跡象：diff 裡不必要的變更變少、PR 乾淨最小。</p><p><b>什麼時候用：</b>看 PR 時。判斷方式很簡單：如果你現在的狀況正是「看 PR 時」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>檢查 PR 大小</pre><p><b>建議流程：</b>數無關行 → 看 drive-by 重構。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「檢查：diff 變小」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「看 PR 時」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('check-minimal-diff')">在上方清單打開</button><button onclick="toggleSel('check-minimal-diff');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-check-less-rewrite"><h3>check-less-rewrite <span class="zh">檢查：少重寫</span> <span class="tag">檢查測試</span></h3><p><b>做什麼：</b>有效的跡象：因過度複雜而重寫的次數變少。</p><p><b>什麼時候用：</b>長期觀察。判斷方式很簡單：如果你現在的狀況正是「長期觀察」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>統計重寫次數</pre><p><b>建議流程：</b>比對前後 → 調整原則權重。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「檢查：少重寫」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「長期觀察」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('check-less-rewrite')">在上方清單打開</button><button onclick="toggleSel('check-less-rewrite');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-install-plugin"><h3>install-plugin <span class="zh">安裝：Plugin</span> <span class="tag">安裝形式</span></h3><p><b>做什麼：</b>Claude Code plugin 形式安裝，自動載入原則。</p><p><b>什麼時候用：</b>Claude Code 使用者。判斷方式很簡單：如果你現在的狀況正是「Claude Code 使用者」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>裝 plugin</pre><p><b>建議流程：</b>加 marketplace → 安裝 → 驗證載入。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「安裝：Plugin」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「Claude Code 使用者」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('install-plugin')">在上方清單打開</button><button onclick="toggleSel('install-plugin');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-install-claude-md-new"><h3>install-claude-md-new <span class="zh">安裝：新專案 CLAUDE.md</span> <span class="tag">安裝形式</span></h3><p><b>做什麼：</b>curl 下載 CLAUDE.md 放專案根目錄。</p><p><b>什麼時候用：</b>新專案。判斷方式很簡單：如果你現在的狀況正是「新專案」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>下載 CLAUDE.md</pre><p><b>建議流程：</b>curl 下載 → 放根目錄 → 開新會話驗證。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「安裝：新專案 CLAUDE.md」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「新專案」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('install-claude-md-new')">在上方清單打開</button><button onclick="toggleSel('install-claude-md-new');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-install-claude-md-append"><h3>install-claude-md-append <span class="zh">安裝：既有專案附加</span> <span class="tag">安裝形式</span></h3><p><b>做什麼：</b>把原則 append 進既有 CLAUDE.md，不覆蓋原有規則。</p><p><b>什麼時候用：</b>已有 CLAUDE.md。判斷方式很簡單：如果你現在的狀況正是「已有 CLAUDE.md」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>附加原則</pre><p><b>建議流程：</b>備份 → append → 檢查衝突。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「安裝：既有專案附加」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「已有 CLAUDE.md」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('install-claude-md-append')">在上方清單打開</button><button onclick="toggleSel('install-claude-md-append');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-install-cursor-rule"><h3>install-cursor-rule <span class="zh">安裝：Cursor rule</span> <span class="tag">安裝形式</span></h3><p><b>做什麼：</b>放進 .cursor/rules/*.mdc 供 Cursor 載入。</p><p><b>什麼時候用：</b>Cursor 使用者。判斷方式很簡單：如果你現在的狀況正是「Cursor 使用者」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>裝 Cursor rule</pre><p><b>建議流程：</b>建目錄 → 下載 mdc → 驗證。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「安裝：Cursor rule」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「Cursor 使用者」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('install-cursor-rule')">在上方清單打開</button><button onclick="toggleSel('install-cursor-rule');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-customize-project-rules"><h3>customize-project-rules <span class="zh">客製：專案規則</span> <span class="tag">客製</span></h3><p><b>做什麼：</b>在原則下加專案專屬規則，如 TS strict、API 必附測試。</p><p><b>什麼時候用：</b>團隊專案。判斷方式很簡單：如果你現在的狀況正是「團隊專案」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>加專案規則</pre><p><b>建議流程：</b>列規則 → 合併文件 → 全隊同步。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「客製：專案規則」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「團隊專案」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('customize-project-rules')">在上方清單打開</button><button onclick="toggleSel('customize-project-rules');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-tradeoff-caution-speed"><h3>tradeoff-caution-speed <span class="zh">取捨：謹慎勝速度</span> <span class="tag">取捨</span></h3><p><b>做什麼：</b>原則偏向謹慎；瑣碎任務用判斷力，不必全套儀式。</p><p><b>什麼時候用：</b>改錯字等小事。判斷方式很簡單：如果你現在的狀況正是「改錯字等小事」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>這是小改直接做</pre><p><b>建議流程：</b>判斷規模 → 小事直做 → 大事走原則。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「取捨：謹慎勝速度」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「改錯字等小事」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('tradeoff-caution-speed')">在上方清單打開</button><button onclick="toggleSel('tradeoff-caution-speed');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-key-insight-success-criteria"><h3>key-insight-success-criteria <span class="zh">關鍵洞見：給標準</span> <span class="tag">原則</span></h3><p><b>做什麼：</b>不要告訴它怎麼做，給成功標準，看它自己 loop 到達成。</p><p><b>什麼時候用：</b>下任務的寫法。判斷方式很簡單：如果你現在的狀況正是「下任務的寫法」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>改寫我的任務描述</pre><p><b>建議流程：</b>把步驟改標準 → 附驗證方式。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「關鍵洞見：給標準」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「下任務的寫法」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('key-insight-success-criteria')">在上方清單打開</button><button onclick="toggleSel('key-insight-success-criteria');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-example-add-validation"><h3>example-add-validation <span class="zh">範例：加驗證</span> <span class="tag">範例</span></h3><p><b>做什麼：</b>「Add validation」有原則 vs 沒原則的對照範例。</p><p><b>什麼時候用：</b>學習原則應用。判斷方式很簡單：如果你現在的狀況正是「學習原則應用」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>看加驗證範例</pre><p><b>建議流程：</b>對照兩版 → 指出差異。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「範例：加驗證」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「學習原則應用」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('example-add-validation')">在上方清單打開</button><button onclick="toggleSel('example-add-validation');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-example-fix-bug"><h3>example-fix-bug <span class="zh">範例：修 bug</span> <span class="tag">範例</span></h3><p><b>做什麼：</b>修 bug 時先重現、最小修復、不順手重構的範例。</p><p><b>什麼時候用：</b>修 bug 前。判斷方式很簡單：如果你現在的狀況正是「修 bug 前」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>看修 bug 範例</pre><p><b>建議流程：</b>重現 → 最小修 → 回歸測試。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「範例：修 bug」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「修 bug 前」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('example-fix-bug')">在上方清單打開</button><button onclick="toggleSel('example-fix-bug');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-example-refactor"><h3>example-refactor <span class="zh">範例：重構</span> <span class="tag">範例</span></h3><p><b>做什麼：</b>重構先定行為不變的驗證，再小步移動的範例。</p><p><b>什麼時候用：</b>重構前。判斷方式很簡單：如果你現在的狀況正是「重構前」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>看重構範例</pre><p><b>建議流程：</b>鎖行為測試 → 小步重構 → 保綠。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「範例：重構」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「重構前」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('example-refactor')">在上方清單打開</button><button onclick="toggleSel('example-refactor');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-example-ambiguous-request"><h3>example-ambiguous-request <span class="zh">範例：模糊需求</span> <span class="tag">範例</span></h3><p><b>做什麼：</b>需求模糊時先呈現取捨與問題，而非直接開做的範例。</p><p><b>什麼時候用：</b>需求講不清時。判斷方式很簡單：如果你現在的狀況正是「需求講不清時」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>看模糊需求範例</pre><p><b>建議流程：</b>列取捨 → 提問 → 定案再做。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「範例：模糊需求」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「需求講不清時」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('example-ambiguous-request')">在上方清單打開</button><button onclick="toggleSel('example-ambiguous-request');window.scrollTo(0,0)">加入安裝組裝</button></div></article><article class="guide" id="g-single-file-design"><h3>single-file-design <span class="zh">設計：單一檔案</span> <span class="tag">安裝形式</span></h3><p><b>做什麼：</b>整個技能就是一份 CLAUDE.md，零依賴、好改好版控。</p><p><b>什麼時候用：</b>評估導入成本。判斷方式很簡單：如果你現在的狀況正是「評估導入成本」，就先用這個條目，不要同時疊太多技能；用完看產出是否符合你的驗收標準，再決定下一步。</p><p><b>範例輸入：</b></p><pre>為什麼只有一個檔案</pre><p><b>建議流程：</b>看檔案 → 評估維護 → 決定導入。每一步做完先檢查產出再往下，發現方向不對就停在該步修正，不要把錯誤帶到後面放大。</p><p><b>常見誤用：</b>把「設計：單一檔案」當成萬用解法、跳過前置對齊直接執行、或產出後不驗證就宣稱完成。正確用法是把它當成有明確入口與出口條件的流程：入口是「評估導入成本」，出口是產出通過你事先定好的檢查。</p><div class="row"><button onclick="showDetail('single-file-design')">在上方清單打開</button><button onclick="toggleSel('single-file-design');window.scrollTo(0,0)">加入安裝組裝</button></div></article></section>
+<section><h2>⑧ 決策表：你的狀況 → 該用哪個</h2>
+<table><thead><tr><th>你的狀況</th><th>建議條目</th><th>它做什麼</th></tr></thead><tbody><tr><td>每個任務開始</td><td><b>think-before-coding</b>（原則1 先想再寫）</td><td>不默默做錯誤假設：先澄清、呈現取捨、該推回時推回。</td></tr><tr><td>設計解法時</td><td><b>simplicity-first</b>（原則2 簡單優先）</td><td>100 行能做的不要寫 1000 行，不膨脹抽象、不加沒要求的功能。</td></tr><tr><td>改既有程式時</td><td><b>surgical-changes</b>（原則3 手術式修改）</td><td>只動該動的，不順手改/刪自己不夠理解的註解與程式。</td></tr><tr><td>下任務時</td><td><b>goal-driven-execution</b>（原則4 目標驅動）</td><td>給成功標準而非步驟，讓 agent loop 到驗證通過。</td></tr><tr><td>檢視 agent 行為</td><td><b>problem-silent-assumptions</b>（問題：默默假設）</td><td>模型默默做錯誤假設就跑下去，不查證、不澄清。</td></tr><tr><td>code review 時</td><td><b>problem-overcomplication</b>（問題：過度複雜）</td><td>過度複雜化程式與 API、膨脹抽象、不清 dead code。</td></tr><tr><td>看 diff 時</td><td><b>problem-orthogonal-edits</b>（問題：順手亂改）</td><td>順手改/刪與任務無關的註解與程式碼（orthogonal）。</td></tr><tr><td>驗收 agent 品質</td><td><b>check-clarify-first</b>（檢查：澄清在實作前）</td><td>有效的跡象：澄清問題出現在實作前，不是出錯後。</td></tr><tr><td>看 PR 時</td><td><b>check-minimal-diff</b>（檢查：diff 變小）</td><td>有效的跡象：diff 裡不必要的變更變少、PR 乾淨最小。</td></tr><tr><td>長期觀察</td><td><b>check-less-rewrite</b>（檢查：少重寫）</td><td>有效的跡象：因過度複雜而重寫的次數變少。</td></tr><tr><td>Claude Code 使用者</td><td><b>install-plugin</b>（安裝：Plugin）</td><td>Claude Code plugin 形式安裝，自動載入原則。</td></tr><tr><td>新專案</td><td><b>install-claude-md-new</b>（安裝：新專案 CLAUDE.md）</td><td>curl 下載 CLAUDE.md 放專案根目錄。</td></tr><tr><td>已有 CLAUDE.md</td><td><b>install-claude-md-append</b>（安裝：既有專案附加）</td><td>把原則 append 進既有 CLAUDE.md，不覆蓋原有規則。</td></tr><tr><td>Cursor 使用者</td><td><b>install-cursor-rule</b>（安裝：Cursor rule）</td><td>放進 .cursor/rules/*.mdc 供 Cursor 載入。</td></tr><tr><td>團隊專案</td><td><b>customize-project-rules</b>（客製：專案規則）</td><td>在原則下加專案專屬規則，如 TS strict、API 必附測試。</td></tr><tr><td>改錯字等小事</td><td><b>tradeoff-caution-speed</b>（取捨：謹慎勝速度）</td><td>原則偏向謹慎；瑣碎任務用判斷力，不必全套儀式。</td></tr><tr><td>下任務的寫法</td><td><b>key-insight-success-criteria</b>（關鍵洞見：給標準）</td><td>不要告訴它怎麼做，給成功標準，看它自己 loop 到達成。</td></tr><tr><td>學習原則應用</td><td><b>example-add-validation</b>（範例：加驗證）</td><td>「Add validation」有原則 vs 沒原則的對照範例。</td></tr><tr><td>修 bug 前</td><td><b>example-fix-bug</b>（範例：修 bug）</td><td>修 bug 時先重現、最小修復、不順手重構的範例。</td></tr><tr><td>重構前</td><td><b>example-refactor</b>（範例：重構）</td><td>重構先定行為不變的驗證，再小步移動的範例。</td></tr><tr><td>需求講不清時</td><td><b>example-ambiguous-request</b>（範例：模糊需求）</td><td>需求模糊時先呈現取捨與問題，而非直接開做的範例。</td></tr><tr><td>評估導入成本</td><td><b>single-file-design</b>（設計：單一檔案）</td><td>整個技能就是一份 CLAUDE.md，零依賴、好改好版控。</td></tr></tbody></table></section>
+<section><h2>⑨ 常見問題</h2><h3>Q：這站和原版有什麼不同？</h3><p>本站是依原版公開文件重現的學習展示，不是原版軟體，也沒有執行原版程式。清單、搜尋、組裝、模擬、測驗都在你的瀏覽器真運作；要真的用技能，請照②的指令去裝原版（github.com/multica-ai/andrej-karpathy-skills）。</p><h3>Q：條目太多，先學哪個？</h3><p>先看④學習路線的第一個分類，再用③流程精靈跑一次完整情境，知道每個條目在流程中的位置；之後遇到實際狀況，用⑧決策表對照「你的狀況→該用哪個」。不要一次全裝、全學。</p><h3>Q：安裝指令會不會真的執行？</h3><p>不會。本頁只把指令文字組裝好讓你複製，執行與否由你在自己的終端機決定。複製前請先讀一遍指令，確認來源是原版 repo。</p><h3>Q：模擬輸出可信嗎？</h3><p>③流程精靈是本機文字模擬，用來理解流程順序，不是原版的真實輸出；真實結果取決於你裝的原版版本、模型與專案狀況。覆蓋清單已逐項標明已做/mock/子集/blocked。</p><h3>Q：收藏和清單會保存嗎？</h3><p>收藏用瀏覽器 localStorage 存在你這台裝置，重新整理不會消失；匯出的 .md 清單是檔案，可自行保存或分享。</p><h3>Q：token 估算準嗎？</h3><p>②的估算是每項粗估值乘上已選數量，只用來比較「裝多裝少」的相對成本，實際載入量依原版檔案大小與 agent 的載入策略而定。</p></section>
+</main><footer>來源：github.com/multica-ai/andrej-karpathy-skills 公開 README／文件整理。本站為學習展示，與原作者無關，版權歸原作者。</footer>
+<script>const SITE={"slug": "karpathy-skills-showcase", "title": "Karpathy Guidelines — LLM Coding 四原則", "install": [{"label": "Claude Code Plugin（推薦）", "cmd": "/plugin marketplace add forrestchang/andrej-karpathy-skills\n/plugin install andrej-karpathy-skills"}, {"label": "CLAUDE.md 新專案", "cmd": "curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md"}, {"label": "CLAUDE.md 既有專案附加", "cmd": "curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md"}, {"label": "Cursor rule", "cmd": "mkdir -p .cursor/rules\ncurl -o .cursor/rules/karpathy-guidelines.mdc https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md"}], "scenarios": [{"name": "「Add validation」加驗證", "input": "幫註冊表單加驗證", "steps": [["先想再寫", "先問清「{input}」：驗哪些欄位？錯誤怎麼呈現？不默默假設"], ["簡單優先", "用既有驗證函式庫，不自刻框架"], ["手術式修改", "只動表單相關檔案，不順手重構"], ["目標驅動", "成功標準：非法輸入被擋＋測試通過，loop 到達成"]]}, {"name": "需求模糊「做個匯出功能」", "input": "做個匯出功能", "steps": [["呈現取捨", "「{input}」有 CSV/Excel、同步/非同步等取捨，先攤開問"], ["該推回就推回", "若已有現成匯出，指出重複而非照做"], ["定成功標準", "欄位、格式、權限定案後才動手"]]}], "perItem": 300};
+const ITEMS=[{"n": "think-before-coding", "z": "原則1 先想再寫", "c": "原則", "d": "不默默做錯誤假設：先澄清、呈現取捨、該推回時推回。", "w": "每個任務開始", "e": "先想清楚再寫", "s": ["列假設", "呈現取捨", "有疑慮先問"]}, {"n": "simplicity-first", "z": "原則2 簡單優先", "c": "原則", "d": "100 行能做的不要寫 1000 行，不膨脹抽象、不加沒要求的功能。", "w": "設計解法時", "e": "用最簡單的做法", "s": ["找最小解", "砍抽象", "刪投機功能"]}, {"n": "surgical-changes", "z": "原則3 手術式修改", "c": "原則", "d": "只動該動的，不順手改/刪自己不夠理解的註解與程式。", "w": "改既有程式時", "e": "只改必要的行", "s": ["圈定範圍", "最小 diff", "不碰無關碼"]}, {"n": "goal-driven-execution", "z": "原則4 目標驅動", "c": "原則", "d": "給成功標準而非步驟，讓 agent loop 到驗證通過。", "w": "下任務時", "e": "做到測試全綠為止", "s": ["定標準", "執行", "驗證", "未達標再 loop"]}, {"n": "problem-silent-assumptions", "z": "問題：默默假設", "c": "問題", "d": "模型默默做錯誤假設就跑下去，不查證、不澄清。", "w": "檢視 agent 行為", "e": "檢查有沒有默默假設", "s": ["找假設", "要求攤開", "確認後再跑"]}, {"n": "problem-overcomplication", "z": "問題：過度複雜", "c": "問題", "d": "過度複雜化程式與 API、膨脹抽象、不清 dead code。", "w": "code review 時", "e": "檢查過度設計", "s": ["找多餘抽象", "簡化", "刪 dead code"]}, {"n": "problem-orthogonal-edits", "z": "問題：順手亂改", "c": "問題", "d": "順手改/刪與任務無關的註解與程式碼（orthogonal）。", "w": "看 diff 時", "e": "diff 有沒有無關改動", "s": ["比對任務範圍", "退回無關改動"]}, {"n": "check-clarify-first", "z": "檢查：澄清在實作前", "c": "檢查測試", "d": "有效的跡象：澄清問題出現在實作前，不是出錯後。", "w": "驗收 agent 品質", "e": "回顧這次任務", "s": ["看提問時機", "看返工次數"]}, {"n": "check-minimal-diff", "z": "檢查：diff 變小", "c": "檢查測試", "d": "有效的跡象：diff 裡不必要的變更變少、PR 乾淨最小。", "w": "看 PR 時", "e": "檢查 PR 大小", "s": ["數無關行", "看 drive-by 重構"]}, {"n": "check-less-rewrite", "z": "檢查：少重寫", "c": "檢查測試", "d": "有效的跡象：因過度複雜而重寫的次數變少。", "w": "長期觀察", "e": "統計重寫次數", "s": ["比對前後", "調整原則權重"]}, {"n": "install-plugin", "z": "安裝：Plugin", "c": "安裝形式", "d": "Claude Code plugin 形式安裝，自動載入原則。", "w": "Claude Code 使用者", "e": "裝 plugin", "s": ["加 marketplace", "安裝", "驗證載入"]}, {"n": "install-claude-md-new", "z": "安裝：新專案 CLAUDE.md", "c": "安裝形式", "d": "curl 下載 CLAUDE.md 放專案根目錄。", "w": "新專案", "e": "下載 CLAUDE.md", "s": ["curl 下載", "放根目錄", "開新會話驗證"]}, {"n": "install-claude-md-append", "z": "安裝：既有專案附加", "c": "安裝形式", "d": "把原則 append 進既有 CLAUDE.md，不覆蓋原有規則。", "w": "已有 CLAUDE.md", "e": "附加原則", "s": ["備份", "append", "檢查衝突"]}, {"n": "install-cursor-rule", "z": "安裝：Cursor rule", "c": "安裝形式", "d": "放進 .cursor/rules/*.mdc 供 Cursor 載入。", "w": "Cursor 使用者", "e": "裝 Cursor rule", "s": ["建目錄", "下載 mdc", "驗證"]}, {"n": "customize-project-rules", "z": "客製：專案規則", "c": "客製", "d": "在原則下加專案專屬規則，如 TS strict、API 必附測試。", "w": "團隊專案", "e": "加專案規則", "s": ["列規則", "合併文件", "全隊同步"]}, {"n": "tradeoff-caution-speed", "z": "取捨：謹慎勝速度", "c": "取捨", "d": "原則偏向謹慎；瑣碎任務用判斷力，不必全套儀式。", "w": "改錯字等小事", "e": "這是小改直接做", "s": ["判斷規模", "小事直做", "大事走原則"]}, {"n": "key-insight-success-criteria", "z": "關鍵洞見：給標準", "c": "原則", "d": "不要告訴它怎麼做，給成功標準，看它自己 loop 到達成。", "w": "下任務的寫法", "e": "改寫我的任務描述", "s": ["把步驟改標準", "附驗證方式"]}, {"n": "example-add-validation", "z": "範例：加驗證", "c": "範例", "d": "「Add validation」有原則 vs 沒原則的對照範例。", "w": "學習原則應用", "e": "看加驗證範例", "s": ["對照兩版", "指出差異"]}, {"n": "example-fix-bug", "z": "範例：修 bug", "c": "範例", "d": "修 bug 時先重現、最小修復、不順手重構的範例。", "w": "修 bug 前", "e": "看修 bug 範例", "s": ["重現", "最小修", "回歸測試"]}, {"n": "example-refactor", "z": "範例：重構", "c": "範例", "d": "重構先定行為不變的驗證，再小步移動的範例。", "w": "重構前", "e": "看重構範例", "s": ["鎖行為測試", "小步重構", "保綠"]}, {"n": "example-ambiguous-request", "z": "範例：模糊需求", "c": "範例", "d": "需求模糊時先呈現取捨與問題，而非直接開做的範例。", "w": "需求講不清時", "e": "看模糊需求範例", "s": ["列取捨", "提問", "定案再做"]}, {"n": "single-file-design", "z": "設計：單一檔案", "c": "安裝形式", "d": "整個技能就是一份 CLAUDE.md，零依賴、好改好版控。", "w": "評估導入成本", "e": "為什麼只有一個檔案", "s": ["看檔案", "評估維護", "決定導入"]}];
+const COV=[["四原則清單搜尋/篩選", "done", "22 條目（原則/問題/檢查/安裝/範例）"], ["點看條文說明", "done", "詳情面板"], ["安裝組裝 4 形式", "done", "即時組裝複製"], ["有原則 vs 沒原則情境", "mock", "流程精靈模擬"], ["CLAUDE.md 全文逐字", "sub", "繁中整理摘要，非逐字複製"], ["真 agent 載入驗證", "block", "需裝到 agent"], ["收藏/匯出/測驗", "done", "真運作"]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cat='全部',favOnly=false,sel=new Set(),cur=null,sortMode='name';
+let favs=new Set(JSON.parse(localStorage.getItem(SITE.slug+'-favs')||'[]'));
+function saveFavs(){localStorage.setItem(SITE.slug+'-favs',JSON.stringify([...favs]))}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function filtered(){const q=$('#q').value.trim().toLowerCase();let r=ITEMS.filter(it=>
+ (cat==='全部'||it.c===cat)&&(!favOnly||favs.has(it.n))&&
+ (!q||(it.n+' '+it.z+' '+it.c+' '+it.d+' '+it.w).toLowerCase().includes(q)));
+ if(sortMode==='name')r.sort((a,b)=>a.n.localeCompare(b.n));
+ if(sortMode==='cat')r.sort((a,b)=>a.c.localeCompare(b.c)||a.n.localeCompare(b.n));
+ if(sortMode==='len')r.sort((a,b)=>b.d.length-a.d.length);
+ return r}
+function render(){const r=filtered();$('#count').textContent=r.length;
+ $('#grid').innerHTML=r.length?r.map(it=>`<div class="card" onclick="showDetail('${it.n}')">
+  <button class="fav ${favs.has(it.n)?'on':''}" title="收藏" onclick="event.stopPropagation();toggleFav('${it.n}')">${favs.has(it.n)?'★':'☆'}</button>
+  <h3>${esc(it.n)}</h3><div class="zh">${esc(it.z)}</div><p>${esc(it.d)}</p>
+  <span class="tag">${esc(it.c)}</span>${sel.has(it.n)?'<span class="tag">已加入組裝</span>':''}</div>`).join('')
+ :'<p class="muted">沒有符合的條目，換個關鍵字或清除篩選試試。</p>'}
+function setCat(c,btn){cat=c;$$('#chips button').forEach(b=>b.classList.toggle('on',b===btn));render()}
+function toggleFav(n){favs.has(n)?favs.delete(n):favs.add(n);saveFavs();render();if(cur===n)showDetail(n)}
+function showDetail(n){cur=n;const it=ITEMS.find(x=>x.n===n);const d=$('#detail');d.style.display='block';
+ d.innerHTML=`<h3 style="margin:0">${esc(it.n)} <span class="zh" style="color:#ffd479;font-size:14px">${esc(it.z)}</span></h3>
+ <p><span class="tag">${esc(it.c)}</span></p><p><b>做什麼：</b>${esc(it.d)}</p><p><b>什麼時候用：</b>${esc(it.w)}</p>
+ <p><b>範例（可直接改成你的需求）：</b></p><pre>${esc(it.e)}</pre>
+ <p><b>流程步驟：</b></p><ol>${it.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <div class="row"><button class="primary" onclick="toggleSel('${it.n}')">${sel.has(it.n)?'移出安裝組裝':'加入安裝組裝'}</button>
+ <button onclick="copyText(ITEMS.find(x=>x.n==='${it.n}').e)">複製範例</button>
+ <button onclick="toggleFav('${it.n}')">${favs.has(it.n)?'取消收藏':'收藏 ★'}</button>
+ <button onclick="document.getElementById('detail').style.display='none'">關閉詳情</button></div>`;
+ d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function toggleSel(n){sel.has(n)?sel.delete(n):sel.add(n);buildInstall();render();if(cur)showDetail(n)}
+let target=0;
+function setTarget(i,btn){target=i;$$('#targets button').forEach(b=>b.classList.toggle('on',b===btn));buildInstall()}
+function buildInstall(){const list=[...sel];$('#selList').textContent=list.length?list.join('、'):'（尚未選，從上方卡片點開加入，或按全選）';
+ let cmd=SITE.install[target].cmd;
+ cmd=cmd.replaceAll('{sel}',list.length?list.join(' '):'<技能名>').replaceAll('{selCsv}',list.length?list.join(','):'<技能名>')
+        .replaceAll('{first}',list[0]||'<技能名>').replaceAll('{n}',list.length);
+ $('#cmd').textContent=cmd;$('#est').textContent=list.length?`已選 ${list.length} 項，預估載入約 ${list.length*SITE.perItem} tokens（粗估，實際依原版檔案大小）`:'尚未選項目'}
+function selectAll(){filtered().forEach(it=>sel.add(it.n));buildInstall();render()}
+function clearSel(){sel.clear();buildInstall();render()}
+function copyText(t){navigator.clipboard.writeText(t).then(()=>flash('已複製到剪貼簿'))}
+function copyCmd(){copyText($('#cmd').textContent)}
+function flash(m){const f=$('#flash');f.textContent=m;setTimeout(()=>f.textContent='',2500)}
+function randomPick(){const r=filtered();if(r.length)showDetail(r[Math.floor(Math.random()*r.length)].n)}
+function exportList(){const r=filtered();const md='# '+SITE.title+' 條目清單（'+r.length+' 項）\n\n'+
+ r.map(it=>`- [ ] **${it.n}**（${it.z}／${it.c}）：${it.d}`).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));
+ a.download=SITE.slug+'-checklist.md';a.click();flash('已匯出 Markdown 清單')}
+let wizStep=-1,wizTimer=null;
+function runWizard(){const sc=SITE.scenarios[+$('#scenario').value];const inp=$('#wizInput').value.trim()||sc.input;
+ wizStep=-1;clearInterval(wizTimer);
+ $('#wizOut').innerHTML=`<p class="muted">情境：${esc(sc.name)}｜輸入：${esc(inp)}（本機模擬流程，非原版執行）</p>`+
+  sc.steps.map((s,i)=>`<div class="step" id="ws${i}"><b>${i+1}. ${esc(s[0])}</b><br>${esc(s[1].replaceAll('{input}',inp))}</div>`).join('');
+ wizTimer=setInterval(()=>{if(wizStep>=0)$('#ws'+wizStep).className='step done';wizStep++;
+  if(wizStep>=sc.steps.length){clearInterval(wizTimer);$('#wizOut').innerHTML+='<p class="st-done">✔ 流程模擬完成。真實執行請照上方安裝指令裝原版。</p>';return}
+  $('#ws'+wizStep).className='step act'},900)}
+let quiz=[],qi=0,score=0;
+function startQuiz(){quiz=[...ITEMS].sort(()=>Math.random()-.5).slice(0,5);qi=0;score=0;showQ()}
+function showQ(){if(qi>=quiz.length){$('#quiz').innerHTML=`<p><b>測驗完成：${score} / ${quiz.length}</b> ${score>=4?'很熟了，可以挑技能實作。':score>=2?'有概念了，回上方清單複習錯的分類。':'建議先逛一遍清單再來測。'}</p>`;return}
+ const it=quiz[qi];const wrong=ITEMS.filter(x=>x.n!==it.n).sort(()=>Math.random()-.5).slice(0,3);
+ const opts=[it,...wrong].sort(()=>Math.random()-.5);
+ $('#quiz').innerHTML=`<p><b>第 ${qi+1} / ${quiz.length} 題：</b>「${esc(it.d)}」是哪個條目？</p>`+
+  opts.map(o=>`<button class="quizopt" onclick="answer(this,'${o.n}','${it.n}')">${esc(o.n)}（${esc(o.z)}）</button>`).join('')}
+function answer(btn,pick,right){$$('.quizopt').forEach(b=>b.disabled=true);
+ if(pick===right){btn.classList.add('right');score++}else{btn.classList.add('wrong');
+  $$('.quizopt').forEach(b=>{if(b.textContent.startsWith(right))b.classList.add('right')})}
+ setTimeout(()=>{qi++;showQ()},1100)}
+function renderCov(){$('#cov').innerHTML=COV.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c[0])}</td>
+ <td class="st-${c[1]}">${{done:'已做',mock:'mock 模擬',sub:'子集',block:'blocked'}[c[1]]}</td><td>${esc(c[2])}</td></tr>`).join('');
+ const cnt=s=>COV.filter(c=>c[1]===s).length;
+ $('#covStat').textContent=`共 ${COV.length} 項：已做 ${cnt('done')}／mock ${cnt('mock')}／子集 ${cnt('sub')}／blocked ${cnt('block')}`}
+render();buildInstall();renderCov();
 </script></body></html>
